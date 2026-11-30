@@ -43,5 +43,3 @@ craving-fmri --data YOUR_APPROVED_DATA.csv --task weights --components 100
 - Do not commit MRI data, MATLAB arrays, participant IDs, patient information, or other restricted material. `.gitignore` blocks common data formats, but **manually inspect every file before publishing**.
 - Before publishing, confirm University of Minnesota and collaborator permissions and choose an explicit software license.
 
-## Attribution
-Original `.py` scripts supplied by the researcher. Reconstructed modules are new implementations drafted from the paper and those scripts; they are clearly separated for provenance.
