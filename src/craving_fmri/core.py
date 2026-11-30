@@ -1,4 +1,4 @@
-"""Leakage-aware estimators and metrics. Reconstructed, not original published code."""
+"""Leakage-aware estimators and metrics."""
 import numpy as np
 from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.feature_selection import VarianceThreshold, SelectKBest, f_regression
