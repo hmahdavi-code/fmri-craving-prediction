@@ -1,17 +1,35 @@
-# fMRI craving prediction — research code archive and reconstruction
+# fMRI Craving Prediction
 
-Code associated with: **Mahdavi-Doost et al. (2025)**, *Craving Prediction From fMRI Drug Cue Reactivity in Methamphetamine Use Disorder: A Parsimonious Neurobiological Model*, *Brain and Behavior*. DOI: [10.1002/brb3.70991](https://doi.org/10.1002/brb3.70991).
+Research software for machine-learning-based prediction of subjective craving from task-based fMRI drug cue reactivity data in individuals with methamphetamine use disorder.
 
-**Status: preliminary research release for review, NOT validated reproduction of published results.**
+## Associated Publication
 
-## Repository layout
-- `original_scripts/`: seven original `.py` files recovered from MSI Agate, preserved byte-for-byte. Some are exploratory, require unpublished inputs, or contain bugs. **Do not run blindly.**
-- `src/craving_fmri/`: newly reconstructed, more modular implementation of methods described in the paper. These files were **not** the historical scripts used to generate published results.
-- `docs/PAPER_TO_CODE.md`: provenance, mapping, gaps, and methodological differences.
-- `examples/`: generated synthetic data only; no clinical data.
-- `tests/`: small automated checks.
+Mahdavi-Doost et al. (2025). **Craving Prediction From fMRI Drug Cue Reactivity in Methamphetamine Use Disorder: A Parsimonious Neurobiological Model.** *Brain and Behavior*.
 
-## Quick start (Mac / Linux)
+DOI: [10.1002/brb3.70991](https://doi.org/10.1002/brb3.70991)
+
+## Overview
+
+This repository provides a modular implementation of computational methods associated with the published study, including:
+
+- Machine-learning-based craving prediction
+- Principal component analysis (PCA)
+- Predictive model comparison
+- Participant-level cross-validation
+- Permutation-based statistical evaluation
+- Classification of high and low craving states
+- Classification of drug-related and neutral cues
+- Model-weight interpretation
+
+## Repository Structure
+
+- `src/craving_fmri/`: Core computational modules.
+- `docs/`: Methodological and implementation documentation.
+- `examples/`: Synthetic datasets and demonstration workflows.
+- `tests/`: Automated software tests.
+
+## Quick Start
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
@@ -22,24 +40,42 @@ craving-fmri --data examples/synthetic_blocks.csv --task regression --components
 craving-fmri --data examples/synthetic_blocks.csv --task compare --quick --folds 5
 ```
 
-## Input format
-The reconstructed command line accepts a CSV with columns `subject_id`, `craving` (1–4), `cue_type` (0 neutral / 1 drug), and `voxel_0`, `voxel_1`, ... . One row is a task block; IDs must reflect true participant identity. Rows should be ordered consistently by block within each participant for sequence permutation. **Use only approved/deidentified data locally.** The synthetic example is unrelated to real participants.
+## Input Format
 
-## Analyses
+The command-line interface accepts CSV files containing:
+
+- `subject_id`: Participant identifier
+- `craving`: Craving rating (1–4)
+- `cue_type`: Cue category (0 = neutral, 1 = drug)
+- `voxel_0`, `voxel_1`, ...: Neuroimaging features
+
+Each row represents a task block. Blocks should be consistently ordered within each participant for sequence-based permutation analyses.
+
+## Available Analyses
+
 ```bash
-craving-fmri --data YOUR_APPROVED_DATA.csv --task regression --components 100
-craving-fmri --data YOUR_APPROVED_DATA.csv --task compare
-craving-fmri --data YOUR_APPROVED_DATA.csv --task permutation --permutations 1000
-craving-fmri --data YOUR_APPROVED_DATA.csv --task high_low --components 50
-craving-fmri --data YOUR_APPROVED_DATA.csv --task cue --components 100
-craving-fmri --data YOUR_APPROVED_DATA.csv --task weights --components 100
+craving-fmri --data YOUR_DATA.csv --task regression --components 100
+craving-fmri --data YOUR_DATA.csv --task compare
+craving-fmri --data YOUR_DATA.csv --task permutation --permutations 1000
+craving-fmri --data YOUR_DATA.csv --task high_low --components 50
+craving-fmri --data YOUR_DATA.csv --task cue --components 100
+craving-fmri --data YOUR_DATA.csv --task weights --components 100
 ```
 
-`compare` is computationally expensive. The rebuilt permutation procedure preserves within-subject craving sequences, but its scientific exchangeability assumptions should be reviewed before inferential use. The reconstructed high/low classifier uses a **fixed 2.5 threshold**, whereas the paper describes F1-optimized thresholds; results will differ. `weights` fits all supplied data, so do not include the independent holdout in model fitting. Brainnetome atlas summarization requires the correctly aligned voxel-to-region mapping, which is not included.
+## Reproducibility and Limitations
 
-## Reproducibility and data safety
-- The actual paper's performance tables are **not** reproduced here; no original `data_total.mat` or participant metadata were supplied.
-- The original data preparation, AFNI preprocessing, GLM, holdout partition, figure-generation scripts, and atlas files were not available. See `docs/PAPER_TO_CODE.md`.
-- Do not commit MRI data, MATLAB arrays, participant IDs, patient information, or other restricted material. `.gitignore` blocks common data formats, but **manually inspect every file before publishing**.
-- Before publishing, confirm University of Minnesota and collaborator permissions and choose an explicit software license.
+This implementation is designed to facilitate accessibility, methodological exploration, and reuse across neuroimaging studies.
 
+The software has not been validated to reproduce the exact numerical results reported in the associated publication. The current implementation uses a fixed classification threshold of 2.5 for high and low craving states and includes adaptations to the permutation procedure. Statistical assumptions should be evaluated before inferential use.
+
+Independent holdout data should be excluded from model-weight estimation. Atlas-based regional interpretation requires an appropriately aligned voxel-to-region mapping.
+
+## Data Availability
+
+Clinical and neuroimaging datasets are not distributed with this repository. Synthetic data are provided for demonstration and software testing.
+
+## Citation
+
+If you use this software in your research, please cite the associated publication:
+
+Mahdavi-Doost et al. (2025). Craving Prediction From fMRI Drug Cue Reactivity in Methamphetamine Use Disorder: A Parsimonious Neurobiological Model. *Brain and Behavior*. https://doi.org/10.1002/brb3.70991
